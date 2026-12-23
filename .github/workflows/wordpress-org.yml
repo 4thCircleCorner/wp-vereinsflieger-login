@@ -1,0 +1,134 @@
+# Publishes the plugin to the WordPress.org plugin directory (SVN).
+#
+# - Called by release.yml after a GitHub release (not for pre-releases).
+# - Manually: Actions → WordPress.org → Run workflow, with a release tag.
+# - Pushes to the default branch that only change readme.txt or
+#   .wordpress-org/ (banner, icon, screenshots) update them without a release.
+#
+# Setup (see README.md): repository variable WPORG_SLUG and the secrets
+# SVN_USERNAME and SVN_PASSWORD in the environment "wordpress-org".
+# Without WPORG_SLUG all jobs are skipped.
+name: WordPress.org
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v1.0.0
+        type: string
+        required: true
+      dry-run:
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v1.0.0
+        type: string
+        required: true
+      dry-run:
+        description: Dry run (prepare the SVN commit without committing)
+        type: boolean
+        default: true
+  push:
+    branches: [master]
+    paths:
+      - readme.txt
+      - .wordpress-org/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish ${{ inputs.tag }}
+    # In a called workflow, github.event_name is the caller's event (push), so check the input.
+    if: inputs.tag != '' && vars.WPORG_SLUG != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: wordpress-org
+      url: https://wordpress.org/plugins/${{ vars.WPORG_SLUG }}/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Check version
+        id: version
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          version="${TAG#v}"
+          header="$(sed -n 's/^ \* Version: *//p' vereinsflieger-login.php)"
+          stable="$(sed -n 's/^Stable tag: *//p' readme.txt)"
+          if [ "${header}" != "${version}" ] || [ "${stable}" != "${version}" ]; then
+            echo "::error::Tag ${TAG} does not match plugin header (${header}) and stable tag (${stable})"
+            exit 1
+          fi
+          case "${version}" in
+            *-*) echo "::error::Pre-releases are not published to WordPress.org"; exit 1 ;;
+          esac
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare package for Plugin Check
+        run: |
+          mkdir -p build
+          rsync -a --exclude-from=.distignore --exclude=/build ./ "build/${{ vars.WPORG_SLUG }}/"
+
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: build/${{ vars.WPORG_SLUG }}
+
+      - name: Install Subversion
+        run: sudo apt-get install -y --no-install-recommends subversion > /dev/null
+
+      - name: Publish to WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          dry-run: ${{ inputs.dry-run }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ vars.WPORG_SLUG }}
+          VERSION: ${{ steps.version.outputs.version }}
+
+  assets:
+    name: Update readme and assets
+    if: inputs.tag == '' && github.event_name == 'push' && vars.WPORG_SLUG != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: wordpress-org
+      url: https://wordpress.org/plugins/${{ vars.WPORG_SLUG }}/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Subversion
+        run: sudo apt-get install -y --no-install-recommends subversion > /dev/null
+
+      # The stable tag is raised before a release; the release itself then publishes the readme.
+      - name: Check that the stable tag is published
+        id: stable
+        env:
+          SLUG: ${{ vars.WPORG_SLUG }}
+        run: |
+          stable="$(sed -n 's/^Stable tag: *//p' readme.txt)"
+          if svn ls "https://plugins.svn.wordpress.org/${SLUG}/tags/${stable}/" > /dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Version ${stable} is not on WordPress.org yet, the release will publish the readme."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update readme.txt and assets on WordPress.org
+        if: steps.stable.outputs.published == 'true'
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ vars.WPORG_SLUG }}
+          IGNORE_OTHER_FILES: true

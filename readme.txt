@@ -44,6 +44,18 @@ Not yet. Accounts with two-factor authentication get an error message.
 
 The Vereinsflieger API does not tell which club an access token belongs to. For safety, single sign-on only works for users that logged in once with their Vereinsflieger username and password.
 
+== External services ==
+
+This plugin connects to the REST API of Vereinsflieger.de (`https://www.vereinsflieger.de/interface/rest/`) or, if selected in the settings, Flightcenter Plus (`https://www.flightcenterplus.de/interface/rest/`). It is needed to check the credentials of club members and to read their profile. No data is sent until the login is enabled in the settings.
+
+* **Login form:** when someone logs in with an email address or a username in the format "AB12345", the plugin sends the username, the MD5 hash of the password, the app key and the club ID to Vereinsflieger. It then reads the profile of the user (user ID, first and last name, member number, email address, status, roles, sectors) and closes the session.
+* **Single sign-on:** when a member opens the integration URL from Vereinsflieger, the access token sent by Vereinsflieger is used to read the profile of the member.
+
+Both services are provided by Breitenbach und Otero GbR.
+
+* Vereinsflieger.de: [terms](https://www.vereinsflieger.de/AGB.htm), [privacy policy](https://www.vereinsflieger.de/Datenschutz.htm)
+* Flightcenter Plus: [privacy policy](https://www.flightcenterplus.de/Datenschutz), [legal notice](https://www.flightcenterplus.de/Impressum)
+
 == Changelog ==
 
 = 1.0.0 =
