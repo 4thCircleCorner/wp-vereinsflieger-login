@@ -112,6 +112,10 @@ case "${1:-help}" in
 	mo)
 		wp i18n make-mo languages
 		;;
+	zip)
+		shift
+		compose run --rm tools ./bin/build-zip.sh "$@"
+		;;
 	log)
 		compose exec wordpress sh -c 'touch wp-content/debug.log && tail -n 50 -f wp-content/debug.log'
 		;;
@@ -132,6 +136,7 @@ case "${1:-help}" in
 		  fix       Fix coding standard violations automatically
 		  pot       Update languages/vereinsflieger-login.pot
 		  mo        Compile the .po files in languages/
+		  zip [ver] Build dist/vereinsflieger-login-<version>.zip
 		  log       Follow wp-content/debug.log
 		  shell     Open a shell in the tools container
 		EOF

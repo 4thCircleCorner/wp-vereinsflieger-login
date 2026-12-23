@@ -1,0 +1,78 @@
+# Publishes a GitHub release with the plugin ZIP when a version tag is pushed:
+#   git tag v1.0.0 && git push origin v1.0.0
+# Tags with a suffix (v1.1.0-beta.1) become pre-releases.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  release:
+    name: Publish release
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version numbers
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          header="$(sed -n 's/^ \* Version: *//p' vereinsflieger-login.php)"
+          constant="$(sed -n "s/^const VERSION *= '\([^']*\)';/\1/p" vereinsflieger-login.php)"
+          stable="$(sed -n 's/^Stable tag: *//p' readme.txt)"
+
+          status=0
+          for pair in "plugin header:${header}" "VERSION constant:${constant}" "readme.txt stable tag:${stable}"; do
+            if [ "${pair#*:}" != "${version}" ]; then
+              echo "::error::${pair%%:*} is '${pair#*:}', tag is '${version}'"
+              status=1
+            fi
+          done
+          if [ "${status}" -ne 0 ]; then
+            exit 1
+          fi
+
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Build ZIP
+        id: zip
+        run: echo "path=$(./bin/build-zip.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Release notes from readme.txt changelog
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v v="= ${VERSION} =" '
+            $0 == v { found = 1; next }
+            found && /^= .* =$/ { exit }
+            found && /^== / { exit }
+            found { print }
+          ' readme.txt > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::warning::No changelog entry for ${VERSION} in readme.txt"
+            echo "Release ${VERSION}" > release-notes.md
+          fi
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          ZIP: ${{ steps.zip.outputs.path }}
+        run: |
+          prerelease=""
+          case "${VERSION}" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "${GITHUB_REF_NAME}" "${ZIP}" \
+            --title "Vereinsflieger Login ${VERSION}" \
+            --notes-file release-notes.md \
+            --verify-tag \
+            ${prerelease}

@@ -1,2 +1,4 @@
 /vendor/
 /composer.lock
+/dist/
+/release-notes.md
