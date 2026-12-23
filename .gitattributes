@@ -1,0 +1,5 @@
+# Files used inside the Linux containers need LF, also with core.autocrlf=true.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.pdf binary
+*.mo binary

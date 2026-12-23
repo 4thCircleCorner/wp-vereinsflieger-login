@@ -1,0 +1,14 @@
+/.git
+/.gitattributes
+/.gitignore
+/.distignore
+/.docker
+/.vscode
+/bin
+/docs
+/vendor
+/composer.json
+/composer.lock
+/docker-compose.yml
+/phpcs.xml.dist
+/README.md

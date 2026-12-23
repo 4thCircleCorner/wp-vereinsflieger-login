@@ -1,0 +1,383 @@
+# Copyright (C) 2026 Fabian
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Vereinsflieger Login 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vereinsflieger-"
+"login\n"
+"POT-Creation-Date: 2026-12-23T13:04:55+00:00\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: vereinsflieger-login\n"
+
+#. Plugin Name of the plugin
+#: vereinsflieger-login.php:3 includes/class-admin.php:79
+#: includes/class-admin.php:80 includes/class-sso-endpoint.php:196
+msgid "Vereinsflieger Login"
+msgstr "Vereinsflieger Login"
+
+#. Plugin URI of the plugin
+#: vereinsflieger-login.php:4
+msgid "https://github.com/4thCircleCorner/wp-vereinsflieger-login"
+msgstr "https://github.com/4thCircleCorner/wp-vereinsflieger-login"
+
+#. Description of the plugin
+#: vereinsflieger-login.php:5
+msgid "Authenticate WordPress users against the Vereinsflieger.de REST API."
+msgstr ""
+"Authentifiziert WordPress-Benutzer über die REST-API von Vereinsflieger.de."
+
+#. Author of the plugin
+#: vereinsflieger-login.php:9
+msgid "Fabian"
+msgstr "Fabian"
+
+#. Author URI of the plugin
+#: vereinsflieger-login.php:10
+msgid "https://github.com/4thCircleCorner"
+msgstr "https://github.com/4thCircleCorner"
+
+#: includes/class-admin.php:96
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-admin.php:150
+msgid "Sorry, you are not allowed to manage these settings."
+msgstr "Du bist leider nicht berechtigt, diese Einstellungen zu verwalten."
+
+#: includes/class-admin.php:186
+msgid "Secondary menu"
+msgstr "Sekundäres Menü"
+
+#: includes/class-admin.php:291
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: includes/class-admin.php:300 includes/class-sso-endpoint.php:108
+msgid "Login with Vereinsflieger is disabled."
+msgstr "Die Anmeldung mit Vereinsflieger ist deaktiviert."
+
+#: includes/class-admin.php:320
+msgid "First name and last name"
+msgstr "Vorname und Nachname"
+
+#: includes/class-admin.php:321
+msgid "First name"
+msgstr "Vorname"
+
+#: includes/class-admin.php:322
+msgid "Last name"
+msgstr "Nachname"
+
+#: includes/class-admin.php:323 includes/class-admin.php:406
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+#: includes/class-admin.php:327
+msgid "User ID [uid]"
+msgstr "Benutzer-ID [uid]"
+
+#: includes/class-admin.php:328
+msgid "Member number [memberid]"
+msgstr "Mitgliedsnummer [memberid]"
+
+#: includes/class-admin.php:329
+msgid "Email address [email]"
+msgstr "E-Mail-Adresse [email]"
+
+#: includes/class-admin.php:334
+msgid "General"
+msgstr "Allgemein"
+
+#: includes/class-admin.php:337
+msgid "Connection"
+msgstr "Verbindung"
+
+#: includes/class-admin.php:338
+msgid "Without these settings users cannot log in with Vereinsflieger."
+msgstr ""
+"Ohne diese Einstellungen können sich Benutzer nicht mit Vereinsflieger "
+"anmelden."
+
+#: includes/class-admin.php:341
+msgid "Enable"
+msgstr "Aktivieren"
+
+#: includes/class-admin.php:343
+msgid "Authenticate logins against Vereinsflieger."
+msgstr "Anmeldungen über Vereinsflieger prüfen."
+
+#: includes/class-admin.php:346
+msgid "Service"
+msgstr "Dienst"
+
+#: includes/class-admin.php:355
+msgid "Club ID"
+msgstr "Vereins-ID (cid)"
+
+#: includes/class-admin.php:358
+msgid "Only needed if members belong to more than one club. 0 means not set."
+msgstr ""
+"Nur nötig, wenn Mitglieder in mehreren Vereinen sind. 0 bedeutet nicht "
+"gesetzt."
+
+#: includes/class-admin.php:361
+msgid "App key"
+msgstr "AppKey"
+
+#: includes/class-admin.php:364
+msgid ""
+"Create the app key in Vereinsflieger under Settings &rarr; REST Interface. "
+"Vereinsflieger allows 500 requests per app key and day."
+msgstr ""
+"Den AppKey legst du in Vereinsflieger unter Einstellungen &rarr; REST "
+"Interface an. Vereinsflieger erlaubt 500 Anfragen pro AppKey und Tag."
+
+#: includes/class-admin.php:367
+msgid "Integration URL"
+msgstr "Integrations-URL"
+
+#: includes/class-admin.php:370
+msgid ""
+"Enter this URL in Vereinsflieger to open the site from the club overview "
+"with automatic login."
+msgstr ""
+"Trage diese URL in Vereinsflieger ein, um die Website aus der "
+"Vereinsübersicht mit automatischer Anmeldung zu öffnen."
+
+#: includes/class-admin.php:377 includes/class-admin.php:380
+msgid "Login"
+msgstr "Anmeldung"
+
+#: includes/class-admin.php:381
+msgid ""
+"Only usernames that are an email address or have the format \"AB12345\" are "
+"checked against Vereinsflieger."
+msgstr ""
+"Nur Benutzernamen, die eine E-Mail-Adresse sind oder das Format „AB12345“ "
+"haben, werden bei Vereinsflieger geprüft."
+
+#: includes/class-admin.php:384
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: includes/class-admin.php:388
+msgid "First (priority 1)"
+msgstr "Zuerst (Priorität 1)"
+
+#: includes/class-admin.php:389
+msgid "Default (priority 10)"
+msgstr "Standard (Priorität 10)"
+
+#: includes/class-admin.php:390
+msgid "Last (priority 100)"
+msgstr "Zuletzt (Priorität 100)"
+
+#: includes/class-admin.php:392
+msgid ""
+"Priority of the Vereinsflieger check among other authentication methods."
+msgstr ""
+"Priorität der Vereinsflieger-Prüfung gegenüber anderen Anmeldeverfahren."
+
+#: includes/class-admin.php:395
+msgid "Vereinsflieger field"
+msgstr "Vereinsflieger-Feld"
+
+#: includes/class-admin.php:401
+msgid "Matching WordPress field"
+msgstr "Passendes WordPress-Feld"
+
+#: includes/class-admin.php:405 includes/class-admin.php:439
+msgid "Username"
+msgstr "Benutzername"
+
+#: includes/class-admin.php:407 includes/class-admin.php:445
+msgid "Slug"
+msgstr "Titelform (Slug)"
+
+#: includes/class-admin.php:408
+msgid "ID"
+msgstr "ID"
+
+#: includes/class-admin.php:410
+msgid ""
+"Used to find an existing WordPress user that is not linked to Vereinsflieger "
+"yet. Linked users are always found by their Vereinsflieger user ID."
+msgstr ""
+"Damit wird ein bestehender WordPress-Benutzer gefunden, der noch nicht mit "
+"Vereinsflieger verknüpft ist. Verknüpfte Benutzer werden immer über ihre "
+"Vereinsflieger-Benutzer-ID gefunden."
+
+#: includes/class-admin.php:413
+msgid "Vereinsflieger only"
+msgstr "Nur Vereinsflieger"
+
+#: includes/class-admin.php:415
+msgid ""
+"Do not fall back to the WordPress password if Vereinsflieger rejects the "
+"login."
+msgstr ""
+"Nicht auf das WordPress-Passwort zurückgreifen, wenn Vereinsflieger die "
+"Anmeldung ablehnt."
+
+#: includes/class-admin.php:416
+msgid "Administrators can always log in with their WordPress password."
+msgstr ""
+"Administratoren können sich immer mit ihrem WordPress-Passwort anmelden."
+
+#: includes/class-admin.php:423
+msgid "Users"
+msgstr "Benutzer"
+
+#: includes/class-admin.php:426
+msgid "New users"
+msgstr "Neue Benutzer"
+
+#: includes/class-admin.php:429
+msgid "Create users"
+msgstr "Benutzer anlegen"
+
+#: includes/class-admin.php:431
+msgid "Create a WordPress user on the first login with Vereinsflieger."
+msgstr ""
+"Bei der ersten Anmeldung mit Vereinsflieger einen WordPress-Benutzer anlegen."
+
+#: includes/class-admin.php:434
+msgid "Role"
+msgstr "Rolle"
+
+#: includes/class-admin.php:451
+msgid "Display name"
+msgstr "Öffentlicher Name"
+
+#: includes/class-admin.php:459
+msgid "User meta data"
+msgstr "Benutzer-Metadaten"
+
+#: includes/class-admin.php:460
+msgid ""
+"Vereinsflieger attributes that are stored as user meta data on every login. "
+"One entry per line in the format <code>vereinsflieger_attribute:meta_key</"
+"code>, for example <code>status:vfl_status</code> or <code>roles:vfl_roles</"
+"code>."
+msgstr ""
+"Vereinsflieger-Attribute, die bei jeder Anmeldung als Benutzer-Metadaten "
+"gespeichert werden. Ein Eintrag pro Zeile im Format "
+"<code>vereinsflieger_attribut:meta_key</code>, zum Beispiel "
+"<code>status:vfl_status</code> oder <code>roles:vfl_roles</code>."
+
+#: includes/class-admin.php:463
+msgid "Always stored"
+msgstr "Immer gespeichert"
+
+#: includes/class-admin.php:468
+msgid "Additional"
+msgstr "Zusätzlich"
+
+#: includes/class-api-client.php:85
+msgid "Vereinsflieger did not return an access token."
+msgstr "Vereinsflieger hat kein Accesstoken geliefert."
+
+#: includes/class-api-client.php:90
+msgid ""
+"Two-factor authentication is enabled for this Vereinsflieger account, which "
+"is not supported yet."
+msgstr ""
+"Für dieses Vereinsflieger-Konto ist die Zwei-Faktor-Authentifizierung "
+"aktiviert. Sie wird noch nicht unterstützt."
+
+#: includes/class-api-client.php:93
+msgid "Vereinsflieger rejected the credentials."
+msgstr "Vereinsflieger hat die Zugangsdaten abgelehnt."
+
+#: includes/class-api-client.php:131
+msgid "Vereinsflieger did not return a user profile."
+msgstr "Vereinsflieger hat keine Benutzerdaten geliefert."
+
+#. translators: %s: error message of the HTTP request
+#: includes/class-api-client.php:148
+#, php-format
+msgid "Could not connect to Vereinsflieger: %s"
+msgstr "Keine Verbindung zu Vereinsflieger möglich: %s"
+
+#. translators: %s: error message
+#: includes/class-authenticator.php:194
+#, php-format
+msgid "<strong>Vereinsflieger Login:</strong> %s"
+msgstr "<strong>Vereinsflieger Login:</strong> %s"
+
+#: includes/class-sso-endpoint.php:112
+msgid "This address can only be opened from Vereinsflieger."
+msgstr "Diese Adresse kann nur aus Vereinsflieger heraus geöffnet werden."
+
+#: includes/class-sso-endpoint.php:119
+msgid "No access token was sent."
+msgstr "Es wurde kein Accesstoken übergeben."
+
+#: includes/class-sso-endpoint.php:131
+msgid ""
+"No WordPress user is linked to your Vereinsflieger account yet. Please log "
+"in once with your Vereinsflieger username and password."
+msgstr ""
+"Mit deinem Vereinsflieger-Konto ist noch kein WordPress-Benutzer verknüpft. "
+"Bitte melde dich einmal mit deinem Vereinsflieger-Benutzernamen und Passwort "
+"an."
+
+#: includes/class-sso-endpoint.php:200
+msgid "Go to the login page"
+msgstr "Zur Anmeldeseite"
+
+#: includes/class-user-profile.php:43
+msgid "User ID"
+msgstr "Benutzer-ID"
+
+#: includes/class-user-profile.php:44
+msgid "Unique ID of the user in Vereinsflieger."
+msgstr "Eindeutige ID des Benutzers in Vereinsflieger."
+
+#: includes/class-user-profile.php:47
+msgid "Member number"
+msgstr "Mitgliedsnummer"
+
+#: includes/class-user-profile.php:48
+msgid "Member number in the club."
+msgstr "Mitgliedsnummer im Verein."
+
+#: includes/class-user-profile.php:52
+msgid "Vereinsflieger"
+msgstr "Vereinsflieger"
+
+#: includes/class-user-profile.php:74
+msgid "Vereinsflieger ID"
+msgstr "Vereinsflieger-ID"
+
+#: includes/class-user-sync.php:44
+msgid ""
+"Your Vereinsflieger account has no email address. Please add one in "
+"Vereinsflieger."
+msgstr ""
+"Dein Vereinsflieger-Konto hat keine E-Mail-Adresse. Bitte trage eine in "
+"Vereinsflieger ein."
+
+#: includes/class-user-sync.php:54
+msgid ""
+"Your Vereinsflieger credentials are correct, but there is no matching "
+"WordPress user and user creation is disabled."
+msgstr ""
+"Deine Vereinsflieger-Zugangsdaten sind korrekt, aber es gibt keinen "
+"passenden WordPress-Benutzer und das Anlegen neuer Benutzer ist deaktiviert."
+
+#. translators: %s: error message from WordPress
+#: includes/class-user-sync.php:161
+#, php-format
+msgid ""
+"Your Vereinsflieger credentials are correct, but the WordPress user could "
+"not be created: %s"
+msgstr ""
+"Deine Vereinsflieger-Zugangsdaten sind korrekt, aber der WordPress-Benutzer "
+"konnte nicht angelegt werden: %s"
