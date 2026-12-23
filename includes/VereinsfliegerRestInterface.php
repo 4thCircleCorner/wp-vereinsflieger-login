@@ -1,7 +1,14 @@
 <?php 
 class VereinsfliegerRestInterface
 {
+	/**************************************************************************************************
+	02.11.2026 - curl_close entfernt
+
+	**************************************************************************************************/
+
 	private $InterfaceUrl = 'https://www.vereinsflieger.de/interface/rest/';
+	// Flightcenter-Kunden müssen hier folgende URL nehmen 'https://www.flightcenterplus.de/interface/rest/'
+	// VereinsfliegerRestInterface->SetInterfaceUrl('https://www.flightcenterplus.de/interface/rest/');
 	private $AccessToken;
 	private $HttpStatusCode = 0;
 	private $aResponse = array();
@@ -17,7 +24,7 @@ class VereinsfliegerRestInterface
 			return false;
 		}
 		$this->AccessToken = $this->aResponse['accesstoken'];
-		//$PassWordHash = md5(md5($Password).$this->AccessToken);
+		$Password = mb_convert_encoding($Password, 'ISO-8859-1', 'UTF-8');
 		$PassWordHash = md5($Password);
 		// Anmelden
 		$Data = array(
@@ -73,6 +80,19 @@ class VereinsfliegerRestInterface
 		$this->SendRequest("PUT", "flight/edit/".intval($Flid), $aFlighData);
 		return (($this->HttpStatusCode) == 200);
 	}
+
+	//=============================================================================================
+	// JoinTowFlights
+	//=============================================================================================
+	public function JoinTowFlights($Flid, $FlidTow)
+	{
+		$aData = array();
+		$aData['accesstoken'] = $this->AccessToken;
+		$aData['flid'] = $Flid;
+		$aData['flidtow'] = $FlidTow;
+		$this->SendRequest("PUT", "flight/jointowflights", $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
 	
 	//=============================================================================================
 	// DeleteFlight
@@ -116,7 +136,22 @@ class VereinsfliegerRestInterface
 		$this->SendRequest("POST", "flight/list/date",$aData);
 		return (($this->HttpStatusCode) == 200);
 	}
-		
+	
+	
+	//=============================================================================================
+	// GetFlights_Daterange
+	//=============================================================================================
+	public function GetFlights_Daterange($DateFrom, $DateTo)
+	{
+		$aData = array(
+			'accesstoken' => $this->AccessToken,
+			'datefrom' => $DateFrom,
+			'dateto' => $DateTo
+			);
+		$this->SendRequest("POST", "flight/list/daterange",$aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+	
 	//=============================================================================================
 	// GetFlights_Modified
 	//=============================================================================================
@@ -191,6 +226,60 @@ class VereinsfliegerRestInterface
 		return (($this->HttpStatusCode) == 200);
 	}
 
+	
+	//=============================================================================================
+	// GetMyCalendar
+	//=============================================================================================
+	public function GetMyCalendar()
+	{
+		$aData = array(
+			'accesstoken' => $this->AccessToken);
+		$this->SendRequest("GET", "calendar/list/mycalendar", $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+
+	//=============================================================================================
+	// GetAppoiontments
+	//=============================================================================================
+	public function GetAppoiontments($DateFrom, $DateTo)
+	{
+		$aData = array(
+			'accesstoken' => $this->AccessToken,
+			'datefrom' => $DateFrom,
+			'dateto' => $DateTo);
+		$this->SendRequest("GET", "calendar/list", $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+
+	//=============================================================================================
+	// InsertAppointment
+	//=============================================================================================
+	public function InsertAppointment($aData)
+	{
+		$aData['accesstoken'] = $this->AccessToken;
+		$this->SendRequest('POST', 'calendar/add', $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+	
+	//=============================================================================================
+	// UpdateAppointment
+	//=============================================================================================
+	public function UpdateAppointment($Apoid, $aData)
+	{
+		$aData['accesstoken'] = $this->AccessToken;
+		$this->SendRequest('POST', 'calendar/edit/'.intval($Apoid), $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+
+	//=============================================================================================
+	// DeleteAppointment
+	//=============================================================================================
+	public function DeleteAppointment($Apoid)
+	{
+		$aData['accesstoken'] = $this->AccessToken;
+		$this->SendRequest("DELETE", "calendar/delete/".intval($Apoid), $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
 	//=============================================================================================
 	// GetUsers
 	//=============================================================================================
@@ -232,6 +321,16 @@ class VereinsfliegerRestInterface
 	{
 		$aData['accesstoken'] = $this->AccessToken;
 		$this->SendRequest("POST", "account/add", $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+	
+	//=============================================================================================
+	// UpdateAccountTransaction
+	//=============================================================================================
+	public function UpdateAccountTransaction($Adid, $aData)
+	{
+		$aData['accesstoken'] = $this->AccessToken;
+		$this->SendRequest("PUT", "account/edit/".intval($Adid), $aData);
 		return (($this->HttpStatusCode) == 200);
 	}
 	
@@ -330,6 +429,55 @@ class VereinsfliegerRestInterface
 		return (($this->HttpStatusCode) == 200);
 	}
 
+	//=============================================================================================
+	// GetSales_today
+	//=============================================================================================
+	public function GetSales_today()
+	{
+		$aData = array('accesstoken' => $this->AccessToken);
+		$this->SendRequest("POST", "sale/list/today",$aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+	
+	//=============================================================================================
+	// GetSales_Date
+	//=============================================================================================
+	public function GetSales_date($Date)
+	{
+		$aData = array(
+			'accesstoken' => $this->AccessToken,
+			'dateparam' => $Date
+			);
+		$this->SendRequest("POST", "sale/list/date",$aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+		
+	//=============================================================================================
+	// GetSales_Daterange
+	//=============================================================================================
+	public function GetSales_Daterange($DateFrom, $DateTo)
+	{
+		$aData = array(
+			'accesstoken' => $this->AccessToken,
+			'datefrom' => $DateFrom,
+			'dateto' => $DateTo
+			);
+		$this->SendRequest("POST", "sale/list/daterange",$aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+	
+	//=============================================================================================
+	// GetSales_Modified
+	//=============================================================================================
+	public function GetSales_Modified($Days)
+	{
+		$aData = array(
+			'accesstoken' => $this->AccessToken,
+			'days' => $Days
+			);
+		$this->SendRequest('POST', 'sale/list/modified', $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
 
 	//=============================================================================================
 	// InsertSale
@@ -338,6 +486,76 @@ class VereinsfliegerRestInterface
 	{
 		$aData['accesstoken'] = $this->AccessToken;
 		$this->SendRequest('POST', 'sale/add', $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+
+	//=============================================================================================
+	// GetBackup
+	//=============================================================================================
+	public function GetBackup()
+	{
+		$aData = array('accesstoken' => $this->AccessToken);
+		$this->SendRequest('GET', 'backup/getzip', $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+
+	//=============================================================================================
+	// GetVouchers
+	//=============================================================================================
+	public function GetVouchers()
+	{
+		$aData = array('accesstoken' => $this->AccessToken);
+		$this->SendRequest('POST', 'voucher/list', $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+
+	//=============================================================================================
+	// InsertVoucher
+	//=============================================================================================
+	public function InsertVoucher($aData)
+	{
+		$aData['accesstoken'] = $this->AccessToken;
+		$this->SendRequest('POST', 'voucher/add', $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+
+	//=============================================================================================
+	// ChangeVoucherStatus
+	//=============================================================================================
+	public function ChangeVoucherStatus($aData)
+	{
+		$aData['accesstoken'] = $this->AccessToken;
+		$this->SendRequest('POST', 'voucher/changestatus', $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+
+	//=============================================================================================
+	// GetSeminar_Current
+	//=============================================================================================
+	public function GetSeminar_Current()
+	{
+		$aData = array('accesstoken' => $this->AccessToken);
+		$this->SendRequest("POST", "seminar/list/current", $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+	
+	//=============================================================================================
+	// GetSeminar_open
+	//=============================================================================================
+	public function GetSeminar_Open()
+	{
+		$aData = array('accesstoken' => $this->AccessToken);
+		$this->SendRequest("POST", "seminar/list/open", $aData);
+		return (($this->HttpStatusCode) == 200);
+	}
+	
+	//=============================================================================================
+	// GetSeminar_closed
+	//=============================================================================================
+	public function GetSeminar_Closed()
+	{
+		$aData = array('accesstoken' => $this->AccessToken);
+		$this->SendRequest("POST", "seminar/list/closed", $aData);
 		return (($this->HttpStatusCode) == 200);
 	}
 
@@ -359,15 +577,13 @@ class VereinsfliegerRestInterface
 	//=============================================================================================
 	// SendRequest
 	//=============================================================================================
-	private function SendRequest($Method, $Resource, $Data)
+	public function SendRequest($Method, $Resource, $Data)
 	{
 		$InterfaceUrl = $this->InterfaceUrl.$Resource;
 		$CurlHandle = curl_init();
 		curl_setopt($CurlHandle, CURLOPT_URL, $InterfaceUrl);
-		curl_setopt($CurlHandle, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
 		switch($Method) {
 			case 'GET':
-				break;
 			case 'POST':
 				$Fields = http_build_query(is_array($Data) ? $Data : array(),'','&');
 				curl_setopt($CurlHandle, CURLOPT_HTTPHEADER, array('Content-Length: ' . strlen($Fields)));
@@ -394,7 +610,12 @@ class VereinsfliegerRestInterface
 		curl_setopt($CurlHandle, CURLOPT_SSL_VERIFYPEER, false);
 		$Html = curl_exec($CurlHandle);
 		$this->HttpStatusCode = curl_getinfo($CurlHandle, CURLINFO_HTTP_CODE);
-		curl_close($CurlHandle);
+		$ContentType = curl_getinfo($CurlHandle, CURLINFO_CONTENT_TYPE);
+		switch($ContentType) {
+			case 'application/zip':
+				$this->aResponse = $Html;
+				return true;
+		}
 		$this->aResponse = json_decode($Html, true);
 		if (!$this->aResponse) {
 			return false;
@@ -409,6 +630,13 @@ class VereinsfliegerRestInterface
 	{
 		return $this->InterfaceUrl = $InterfaceUrl;
 	}
-
+	
+	//=============================================================================================
+	// GetAccessToken
+	//=============================================================================================
+	public function GetAccessToken()
+	{
+		return $this->AccessToken;
+	}
 }
 ?>

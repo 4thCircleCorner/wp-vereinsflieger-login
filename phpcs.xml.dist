@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<ruleset name="Vereinsflieger Login">
+	<description>WordPress Coding Standards for Vereinsflieger Login.</description>
+
+	<file>.</file>
+	<exclude-pattern>/docs/*</exclude-pattern>
+	<!-- Official client from Vereinsflieger, kept unchanged. -->
+	<exclude-pattern>/includes/VereinsfliegerRestInterface\.php</exclude-pattern>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/.docker/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="vereinsflieger-login"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="Vereinsflieger_Login"/>
+				<element value="vereinsflieger_login"/>
+			</property>
+		</properties>
+	</rule>
+
+	<config name="minimum_wp_version" value="6.4"/>
+	<config name="testVersion" value="7.4-"/>
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>
