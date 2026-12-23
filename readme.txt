@@ -1,5 +1,5 @@
 === Vereinsflieger Login ===
-Contributors: 4thcirclecorner
+Contributors: finstar82
 Tags: login, authentication, single sign-on, vereinsflieger, aero club
 Requires at least: 6.4
 Tested up to: 7.2
