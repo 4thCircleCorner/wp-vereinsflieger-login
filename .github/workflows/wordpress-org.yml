@@ -74,10 +74,16 @@ jobs:
           esac
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
-      - name: Prepare package for Plugin Check
-        run: |
-          mkdir -p build
-          rsync -a --exclude-from=.distignore --exclude=/build ./ "build/${{ vars.WPORG_SLUG }}/"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
+      # Same package as the GitHub release ZIP (bin/build.sh).
+      - name: Build package
+        env:
+          SLUG: ${{ vars.WPORG_SLUG }}
+        run: ./bin/build.sh "build/${SLUG}"
 
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1
@@ -96,6 +102,7 @@ jobs:
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: ${{ vars.WPORG_SLUG }}
           VERSION: ${{ steps.version.outputs.version }}
+          BUILD_DIR: build/${{ vars.WPORG_SLUG }}
 
   assets:
     name: Update readme and assets
