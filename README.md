@@ -61,3 +61,17 @@ From Windows PowerShell, run the same commands with `wsl` in front, e.g. `wsl ./
 - **IntelliSense:** `./bin/dev.sh up` installs `php-stubs/wordpress-stubs` to `vendor/`, which Intelephense and DEVSENSE PHP Tools index automatically. Use only one of the two extensions in this workspace (Extensions → gear → "Disable (Workspace)").
 - **PHPCS while typing:** the extension `wongjn.php-sniffer` uses `.vscode/bin/phpcs.bat`, which runs PHPCS from `vendor/` with `C:\xampp\php\php.exe`. Set the environment variable `PHP_BINARY` to use another PHP.
 - **Xdebug:** start "Xdebug: WordPress in Docker" in the debug view, then open any page with `?XDEBUG_SESSION_START=1` once. The cookie then triggers debugging for all requests, including the login form; `?XDEBUG_SESSION_STOP=1` ends it. The debugger listens on port 9303, because Windows often reserves 9003 for Hyper-V (`netsh interface ipv4 show excludedportrange protocol=tcp`). Use `XDEBUG_CLIENT_PORT` and the `port` in `.vscode/launch.json` to change it.
+
+## Releases
+
+GitHub Actions builds the plugin ZIP from all files not listed in `.distignore` (`bin/build-zip.sh`, locally `./bin/dev.sh zip`).
+
+- **Snapshot** ([snapshot.yml](.github/workflows/snapshot.yml)): every push and pull request runs the checks (PHPCS, PHP 7.4–8.4 syntax, translations) and builds `vereinsflieger-login-<version>-dev.<run>.<commit>.zip`, available as artifact of the run for 30 days. Pushes to the default branch also update the pre-release `snapshot` on the releases page.
+- **Release** ([release.yml](.github/workflows/release.yml)): pushing a tag `v<version>` runs the checks, verifies that the plugin header, the `VERSION` constant and the `Stable tag` in `readme.txt` match the tag, and publishes a GitHub release with the ZIP. The release notes are taken from the changelog entry in `readme.txt`. Tags with a suffix such as `v1.1.0-beta.1` become pre-releases.
+
+To publish a release, update the three version numbers and the changelog, commit, then:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```

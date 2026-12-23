@@ -1,0 +1,62 @@
+# Builds a snapshot ZIP for every push and pull request (download it from the
+# run's artifacts). Pushes to the default branch also update the pre-release
+# "snapshot" on the releases page.
+name: Snapshot
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snapshot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  build:
+    name: Build snapshot
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Determine version
+        id: version
+        run: |
+          base="$(sed -n 's/^ \* Version: *//p' vereinsflieger-login.php)"
+          echo "version=${base}-dev.${GITHUB_RUN_NUMBER}.${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Build ZIP
+        id: zip
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: echo "path=$(./bin/build-zip.sh "${VERSION}")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vereinsflieger-login-${{ steps.version.outputs.version }}
+          path: ${{ steps.zip.outputs.path }}
+          retention-days: 30
+
+      - name: Update pre-release "snapshot"
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          ZIP: ${{ steps.zip.outputs.path }}
+        run: |
+          gh release delete snapshot --cleanup-tag --yes || true
+          gh release create snapshot "$ZIP" \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Snapshot ${VERSION}" \
+            --notes "Development build of ${GITHUB_SHA::7}. Not intended for production sites."

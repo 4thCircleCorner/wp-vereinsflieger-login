@@ -1,10 +1,12 @@
 /.git
+/.github
 /.gitattributes
 /.gitignore
 /.distignore
 /.docker
 /.vscode
 /bin
+/dist
 /docs
 /vendor
 /composer.json
