@@ -11,7 +11,7 @@ Moved from: https://github.com/4thCircleCorner/vereinsflieger-login
 | `vereinsflieger-login.php` | Plugin header and bootstrap |
 | `includes/class-plugin.php` | Wires the components together, activation, text domain |
 | `includes/class-settings.php` | Settings storage and sanitizing (option `vfl_settings`) |
-| `includes/VereinsfliegerRestInterface.php` | Official PHP client of Vereinsflieger, unchanged. Replace it with new versions from Vereinsflieger. |
+| `includes/VereinsfliegerRestInterface.php` | Official PHP client of Vereinsflieger, unchanged. Replace it with new versions from Vereinsflieger. In the plugin package, `bin/strip-curl-transport.php` replaces the body of its unused `SendRequest()`, because WordPress.org does not accept its cURL code without SSL verification. |
 | `includes/class-rest-interface.php` | Subclass of the official client that sends requests through the WordPress HTTP API (SSL verification, IPv4) |
 | `includes/class-api-client.php` | Login and profile on top of the official client, with translated errors |
 | `includes/class-authenticator.php` | `authenticate` filter for the login form |
@@ -64,7 +64,7 @@ From Windows PowerShell, run the same commands with `wsl` in front, e.g. `wsl ./
 
 ## Releases
 
-GitHub Actions builds the plugin ZIP from all files not listed in `.distignore` (`bin/build-zip.sh`, locally `./bin/dev.sh zip`).
+GitHub Actions builds the plugin ZIP from all files not listed in `.distignore` (`bin/build.sh`, `bin/build-zip.sh`, locally `./bin/dev.sh zip`). The build removes the cURL transport of the official client and fails if any cURL call is left, or if `SendRequest()` cannot be found after an update of the official client.
 
 - **Snapshot** ([snapshot.yml](.github/workflows/snapshot.yml)): every push and pull request runs the checks (PHPCS, PHP 7.4–8.4 syntax, translations) and builds `vereinsflieger-login-<version>-dev.<run>.<commit>.zip`, available as artifact of the run for 30 days. Pushes to the default branch also update the pre-release `snapshot` on the releases page.
 - **Release** ([release.yml](.github/workflows/release.yml)): pushing a tag `v<version>` runs the checks, verifies that the plugin header, the `VERSION` constant and the `Stable tag` in `readme.txt` match the tag, and publishes a GitHub release with the ZIP. The release notes are taken from the changelog entry in `readme.txt`. Tags with a suffix such as `v1.1.0-beta.1` become pre-releases.

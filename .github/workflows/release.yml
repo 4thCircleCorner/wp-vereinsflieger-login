@@ -45,6 +45,11 @@ jobs:
 
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
       - name: Build ZIP
         id: zip
         run: echo "path=$(./bin/build-zip.sh)" >> "$GITHUB_OUTPUT"

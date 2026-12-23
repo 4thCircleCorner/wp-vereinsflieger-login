@@ -8,6 +8,9 @@
 	<exclude-pattern>/includes/VereinsfliegerRestInterface\.php</exclude-pattern>
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/.docker/*</exclude-pattern>
+	<!-- Build tools, not part of the plugin package. -->
+	<exclude-pattern>/bin/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg value="sp"/>

@@ -2,3 +2,4 @@
 /composer.lock
 /dist/
 /release-notes.md
+/build/
