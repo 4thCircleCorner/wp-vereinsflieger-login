@@ -1,0 +1,14 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Xdebug: WordPress in Docker",
+			"type": "php",
+			"request": "launch",
+			"port": 9303,
+			"pathMappings": {
+				"/var/www/html/wp-content/plugins/vereinsflieger-login": "${workspaceFolder}"
+			}
+		}
+	]
+}

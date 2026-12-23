@@ -1,0 +1,24 @@
+{
+	// WordPress functions come from vendor/php-stubs/wordpress-stubs (./bin/dev.sh composer install).
+	"intelephense.environment.phpVersion": "7.4.0",
+	"intelephense.files.exclude": [
+		"**/.git/**",
+		"**/node_modules/**",
+		"**/docs/**"
+	],
+	"php.version": "7.4",
+
+	// PHPCS with the rules from phpcs.xml.dist, run with the XAMPP PHP on Windows.
+	"phpSniffer.executablesFolder": ".vscode/bin/",
+	"phpSniffer.run": "onType",
+	"phpSniffer.autoDetect": false,
+
+	"[php]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4,
+		"editor.detectIndentation": false
+	},
+	"files.eol": "\n",
+	"files.insertFinalNewline": true,
+	"files.trimTrailingWhitespace": true
+}
