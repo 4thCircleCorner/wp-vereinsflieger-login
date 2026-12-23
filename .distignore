@@ -5,7 +5,9 @@
 /.distignore
 /.docker
 /.vscode
+/.wordpress-org
 /bin
+/build
 /dist
 /docs
 /vendor

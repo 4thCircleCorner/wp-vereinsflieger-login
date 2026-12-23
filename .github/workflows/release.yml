@@ -1,6 +1,7 @@
 # Publishes a GitHub release with the plugin ZIP when a version tag is pushed:
 #   git tag v1.0.0 && git push origin v1.0.0
-# Tags with a suffix (v1.1.0-beta.1) become pre-releases.
+# Tags with a suffix (v1.1.0-beta.1) become pre-releases. Other releases are
+# also published to WordPress.org (wordpress-org.yml) once it is set up.
 name: Release
 
 on:
@@ -76,3 +77,12 @@ jobs:
             --notes-file release-notes.md \
             --verify-tag \
             ${prerelease}
+
+  wordpress-org:
+    name: WordPress.org
+    needs: release
+    if: ${{ !contains(github.ref_name, '-') }}
+    uses: ./.github/workflows/wordpress-org.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets: inherit

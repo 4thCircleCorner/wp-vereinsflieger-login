@@ -75,3 +75,22 @@ To publish a release, update the three version numbers and the changelog, commit
 git tag v1.0.0
 git push origin v1.0.0
 ```
+
+## WordPress.org
+
+[wordpress-org.yml](.github/workflows/wordpress-org.yml) publishes to the plugin directory via SVN ([10up/action-wordpress-plugin-deploy](https://github.com/10up/action-wordpress-plugin-deploy)), with the same files as the ZIP (`.distignore`). Before the upload, [Plugin Check](https://github.com/WordPress/plugin-check-action) runs on the package and stops the deployment on errors.
+
+- **Release:** after each GitHub release without suffix, `release.yml` calls the workflow.
+- **Manually:** Actions → WordPress.org → Run workflow with a tag; "dry run" is preselected.
+- **Readme and assets only:** pushes to `master` that change `readme.txt` or `.wordpress-org/` update them without a release, as long as the `Stable tag` is already published.
+
+All jobs are skipped until the repository variable `WPORG_SLUG` is set.
+
+### Setup
+
+1. Submit the plugin once by hand at https://wordpress.org/plugins/developers/add/ (ZIP from a GitHub release) and wait for the review. The slug assigned by the reviewers can differ from `vereinsflieger-login`; then the `Text Domain` header and all text domains in the code must be changed to it.
+2. Settings → Environments → New environment `wordpress-org`. Add the secrets `SVN_USERNAME` (WordPress.org username) and `SVN_PASSWORD` (the SVN password from your WordPress.org profile under "Account & Security", not the login password). Optionally require a reviewer, so each deployment waits for your approval.
+3. Settings → Secrets and variables → Actions → Variables: `WPORG_SLUG` = the assigned slug.
+4. Optional: banner (`banner-772x250.png`, `banner-1544x500.png`), icon (`icon-128x128.png`, `icon-256x256.png`) and screenshots (`screenshot-1.png`, …) in `.wordpress-org/`.
+
+Contributors in `readme.txt` must be WordPress.org usernames.
