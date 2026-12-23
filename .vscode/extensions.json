@@ -1,0 +1,10 @@
+{
+	"recommendations": [
+		"bmewburn.vscode-intelephense-client",
+		"xdebug.php-debug",
+		"wongjn.php-sniffer"
+	],
+	"unwantedRecommendations": [
+		"devsense.phptools-vscode"
+	]
+}
